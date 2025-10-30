@@ -1,0 +1,30 @@
+// graphservice.proto
+syntax = "proto3";
+
+package graphservice;
+
+service GraphQuery {
+  rpc UpdateGraph(Graph) returns (UpdateResponse) {}
+  rpc HasIndependentSet(QueryRequest) returns (QueryResponse) {}
+  rpc HasMatching(QueryRequest) returns (QueryResponse) {}
+}
+
+message AdjacencyList {
+  repeated string neighbors = 1;
+}
+
+message Graph {
+  map<string, AdjacencyList> adj_list = 1;
+}
+
+message QueryRequest {
+  int32 k = 1;
+}
+
+message UpdateResponse {
+  string message = 1;
+}
+
+message QueryResponse {
+  bool result = 1;
+}
